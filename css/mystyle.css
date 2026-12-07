@@ -314,12 +314,12 @@ p {
 }
 
 .contact-heading a {
-    color: #000000;
+    color: #006b35;
     text-decoration: none;
 }
 
 .contact-heading a:hover {
-    color: #006b35;
+    color: #F28A0C;
 }
 
 /* Contact Form Container */
