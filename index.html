@@ -144,6 +144,18 @@
 		</div>
 	</footer>
 
+	<script>
+	document.addEventListener("DOMContentLoaded", function () {
+	    const heroVideo = document.querySelector(".hero-section video");
+	
+	    if (heroVideo) {
+	        heroVideo.muted = true;
+	        heroVideo.play().catch(function (error) {
+	            console.log("Hero video autoplay failed:", error);
+	        });
+	    }
+	});
+	</script>
 </body>
 
 </html>
