@@ -85,9 +85,8 @@
 
 	<!-- Hero Section -->
 	<section class="hero-section">
-		<video autoplay muted loop playsinline preload="auto">
+		<video autoplay muted loop playsinline webkit-playsinline preload="auto">
 			<source src="videos/hero-video.mp4" type="video/mp4">
-			Your browser does not support the video element.
 		</video>
 		<div class="hero-overlay"></div>
 	</section>
@@ -146,14 +145,22 @@
 
 	<script>
 	document.addEventListener("DOMContentLoaded", function () {
-	    const heroVideo = document.querySelector(".hero-section video");
+	    const video = document.querySelector(".hero-section video");
 	
-	    if (heroVideo) {
-	        heroVideo.muted = true;
-	        heroVideo.play().catch(function (error) {
-	            console.log("Hero video autoplay failed:", error);
+	    if (!video) return;
+	
+	    video.muted = true;
+	    video.defaultMuted = true;
+	
+	    const playVideo = function () {
+	        video.play().catch(error => {
+	            console.log("Video playback error:", error);
 	        });
-	    }
+	    };
+	
+	    playVideo();
+	
+	    document.addEventListener("touchstart", playVideo, { once: true });
 	});
 	</script>
 </body>
